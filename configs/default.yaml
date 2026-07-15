@@ -1,0 +1,36 @@
+# Default experiment configuration for Financial NLP Lab.
+
+edgar:
+  # SEC requires a descriptive User-Agent identifying who is making requests
+  # (https://www.sec.gov/os/webmaster-faq#developers). Set this to your own
+  # "Name contact-email" before running against the real API.
+  user_agent: "Financial NLP Lab research-contact@example.com"
+  cache_dir: ".cache/edgar"
+  requests_per_second: 5
+  form_type: "10-K"
+
+universe:
+  tickers: ["AAPL", "MSFT"]
+  years_back: 3
+
+sections:
+  target_items: ["1A", "7"] # Item 1A Risk Factors, Item 7 MD&A
+
+sentiment:
+  tfidf_logreg:
+    max_features: 5000
+    ngram_range: [1, 2]
+    random_state: 42
+  finbert:
+    model_name: "ProsusAI/finbert"
+    batch_size: 16
+    max_length: 256
+
+evaluation:
+  dataset: "financial_phrasebank"
+  dataset_config: "sentences_allagree"
+  test_size: 0.3
+  random_state: 42
+
+output:
+  results_dir: "results"
