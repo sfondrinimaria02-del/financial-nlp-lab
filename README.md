@@ -94,6 +94,12 @@ Scores are (fraction positive − fraction negative) over each section's sentenc
 
 **A real bug this surfaced:** the first version of the section-extraction heuristic (see `docs/ARCHITECTURE.md`) undercounted Microsoft's Item 1A at 14-34 sentences instead of the ~380-400 above, because Microsoft's 10-K repeats "Item 7"/"Item 1A" as a running page header throughout each section — "take the last occurrence" landed on the last page of content instead of the real header. Fixed by requiring the header to be immediately followed by its title before it counts as a candidate.
 
+![FinBERT tone trend, AAPL vs. MSFT](docs/img/tone_trend.png)
+
+## Screenshots
+
+The chart above is real pipeline output. The dashboard (`streamlit run dashboard/app.py`) is interactive — browse filings, see sentiment-highlighted text inline, and view the tone-trend chart and model benchmark table from a live run.
+
 ## Project structure
 
 ```
